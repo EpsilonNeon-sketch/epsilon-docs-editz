@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epsilon Editz - Developer Documentation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --doc-bg: #ffffff;
+            --doc-sidebar: #f7f9fc;
+            --doc-text: #334155;
+            --doc-heading: #0f172a;
+            --doc-primary: #FFD700; /* Matching Project Brand */
+            --doc-accent: #0284c7;
+            --doc-border: #e2e8f0;
+            --doc-code-bg: #1e293b;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--doc-text);
+            background: var(--doc-bg);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: var(--sidebar-width);
+            background: var(--doc-sidebar);
+            border-right: 1px solid var(--doc-border);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            z-index: 10;
+        }
+
+        aside h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        aside h3:first-child { margin-top: 0; }
+
+        aside ul { list-style: none; }
+
+        aside li { margin-bottom: 0.5rem; }
+
+        aside a {
+            text-decoration: none;
+            color: var(--doc-text);
+            font-size: 0.95rem;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        aside a:hover, aside a.active {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--doc-accent);
+            font-weight: 600;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--doc-heading);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand span { color: #d4af37; } /* Goldish */
+
+        /* Main Content */
+        main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 3rem 4rem;
+            max-width: 1200px;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--doc-heading);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: var(--doc-heading);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--doc-border);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: var(--doc-heading);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p { margin-bottom: 1rem; }
+
+        /* Components & Tables */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            border: 1px solid var(--doc-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+        .card h4 { color: var(--doc-heading); margin-bottom: 0.5rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--doc-border);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        th { background: var(--doc-sidebar); font-weight: 600; }
+
+        /* Color Palette */
+        .color-swatch {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid var(--doc-border);
+            border-radius: 6px;
+        }
+
+        .swatch-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Code Blocks */
+        pre {
+            background: var(--doc-code-bg) !important;
+            border-radius: 8px;
+            margin: 1.5rem 0 !important;
+            padding: 1.5rem !important;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.9rem;
+        }
+        
+        .inline-code {
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            color: #d946ef;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            aside { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--doc-border); }
+            main { margin-left: 0; padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="brand">Epsilon<span>Editz</span></div>
+        <nav>
+            <h3>Getting Started</h3>
+            <ul>
+                <li><a href="#overview">Project Overview</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#dependencies">Dependencies</a></li>
+            </ul>
+
+            <h3>Design System</h3>
+            <ul>
+                <li><a href="#colors">Color Palette</a></li>
+                <li><a href="#typography">Typography</a></li>
+                <li><a href="#themes">Theme Engine</a></li>
+            </ul>
+
+            <h3>Core Features</h3>
+            <ul>
+                <li><a href="#components">UI Components</a></li>
+                <li><a href="#editors">Editors & Tools</a></li>
+                <li><a href="#persistence">Data Persistence</a></li>
+            </ul>
+
+            <h3>Technical Reference</h3>
+            <ul>
+                <li><a href="#code-structure">Code Structure</a></li>
+                <li><a href="#interactive">Interactive Logic</a></li>
+                <li><a href="#accessibility">Accessibility</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Overview -->
+        <section id="overview">
+            <h1>Project Overview</h1>
+            <p><strong>Epsilon Editz</strong> is a comprehensive, client-side "Creative Studio" Single Page Application (SPA). It aggregates multiple creative and productivity tools into a unified interface, allowing users to manipulate images, create 3D scenes, manage spreadsheets, and build simple animations.</p>
+            <p>The application is built using vanilla HTML, CSS, and JavaScript, leveraging powerful libraries for specific functionalities (Three.js, Interact.js) while maintaining a lightweight core structure.</p>
+            <div class="card" style="border-left: 4px solid var(--doc-primary);">
+                <h4>Key Value Proposition</h4>
+                <p>A browser-based, zero-install suite of tools ranging from graphic design to data management, featuring local storage persistence for projects.</p>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture">
+            <h2>Architecture & Structure</h2>
+            <p>The application follows a <strong>Shell & Panel</strong> architecture pattern.</p>
+            
+            <h3>DOM Hierarchy</h3>
+            <ul>
+                <li><strong>Sidebar (<code>.sidebar</code>):</strong> Persistent navigation controller.</li>
+                <li><strong>Main Container (<code>.main-container</code>):</strong> Holds the header and dynamic content areas.</li>
+                <li><strong>Content Panels (<code>.content-panel</code>):</strong> Individual feature modules (e.g., Image Editor, Excel) are wrapped in these divs. They are hidden by default and toggled via the <code>active</code> class.</li>
+                <li><strong>Overlays:</strong> Used for modals (Save Project) and mobile navigation backgrounds.</li>
+            </ul>
+
+            <pre><code class="language-html">&lt;!-- Simplified Structure --&gt;
+&lt;body&gt;
+    &lt;aside class="sidebar"&gt;...&lt;/aside&gt;
+    &lt;main class="main-container"&gt;
+        &lt;header&gt;...&lt;/header&gt;
+        
+        &lt;!-- Feature Panels --&gt;
+        &lt;section id="editor-page" class="content-panel"&gt;...&lt;/section&gt;
+        &lt;section id="three-d-page" class="content-panel"&gt;...&lt;/section&gt;
+        
+        &lt;!-- Modals --&gt;
+        &lt;div id="save-project-modal" class="modal"&gt;...&lt;/div&gt;
+    &lt;/main&gt;
+&lt;/body&gt;</code></pre>
+        </section>
+
+        <!-- Design System -->
+        <section id="colors">
+            <h2>Design System</h2>
+            
+            <h3>Color Palette</h3>
+            <p>The application uses CSS Custom Properties (Variables) for theming. The primary brand color is a vibrant gold.</p>
+            
+            <div class="feature-grid">
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: #FFD700;"></div>
+                    <div>
+                        <strong>Primary</strong><br>
+                        <code>#FFD700</code> (Gold)
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: #ffffff; border: 1px solid #ccc;"></div>
+                    <div>
+                        <strong>Background (Light)</strong><br>
+                        <code>#ffffff</code>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: #121212;"></div>
+                    <div>
+                        <strong>Background (Dark)</strong><br>
+                        <code>#121212</code>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: #f9f9f9; border: 1px solid #ccc;"></div>
+                    <div>
+                        <strong>Surface</strong><br>
+                        <code>#f9f9f9</code>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="typography">Typography</h3>
+            <p>The font stack prioritizes <strong>Inter</strong>, falling back to system UI fonts. This ensures high legibility for UI elements like spreadsheets and editor controls.</p>
+            <pre><code class="language-css">body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}</code></pre>
+
+            <h3 id="themes">Theme Engine</h3>
+            <p>Dark mode is implemented via the <code>data-theme</code> attribute on the <code>&lt;body&gt;</code> tag.</p>
+            <pre><code class="language-css">/* Theme Variables */
+:root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+}
+
+[data-theme="dark"] {
+    --bg: #121212;
+    --text: #ffffff;
+}</code></pre>
+        </section>
+
+        <!-- Features & Components -->
+        <section id="components">
+            <h2>UI Components</h2>
+            <p>The application utilizes a set of reusable CSS classes for consistency.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Class Name</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primary Button</td>
+                        <td><code>.btn</code></td>
+                        <td>Rounded, Gold background, bold text. Used for main actions.</td>
+                    </tr>
+                    <tr>
+                        <td>Outline Button</td>
+                        <td><code>.btn-outline</code></td>
+                        <td>Transparent background with primary border. Secondary actions.</td>
+                    </tr>
+                    <tr>
+                        <td>Cards</td>
+                        <td><code>.settings-card</code> / <code>.project-card</code></td>
+                        <td>Container with border-radius, padding, and subtle borders.</td>
+                    </tr>
+                    <tr>
+                        <td>Inputs/Ranges</td>
+                        <td><code>input[type="range"]</code></td>
+                        <td>Custom styled sliders using the primary accent color.</td>
+                    </tr>
+                    <tr>
+                        <td>Toggle Switch</td>
+                        <td><code>.switch</code></td>
+                        <td>iOS-style toggle for boolean settings (Dark Mode, Security).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="editors">
+            <h2>Editors & Tools</h2>
+            <div class="feature-grid">
+                <div class="card">
+                    <h4>Image Editor</h4>
+                    <p>Canvas-based manipulation. Supports brightness, contrast, hue, saturation filters, and basic brush/eraser drawing.</p>
+                </div>
+                <div class="card">
+                    <h4>3D Studio</h4>
+                    <p>Powered by Three.js. Allows adding primitives (Cube, Sphere, Torus) and moving them in 3D space via OrbitControls.</p>
+                </div>
+                <div class="card">
+                    <h4>Excel Sheet</h4>
+                    <p>A grid of 50 rows x 26 columns. Supports basic cell selection and simple formulas (SUM, AVG).</p>
+                </div>
+                <div class="card">
+                    <h4>Node Editor</h4>
+                    <p>SVG and HTML hybrid interface for creating draggable nodes and connecting them with bezier curves.</p>
+                </div>
+                <div class="card">
+                    <h4>Animation Engine</h4>
+                    <p>Injects CSS <code>@keyframes</code> dynamically into the DOM to animate elements (Bounce, Fade, Slide).</p>
+                </div>
+                <div class="card">
+                    <h4>Extensions System</h4>
+                    <p>Allows users to write custom HTML/CSS/JS snippets that are injected into the application as new pages.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dependencies -->
+        <section id="dependencies">
+            <h2>Dependencies</h2>
+            <p>The project relies on Content Delivery Networks (CDNs) for the following libraries:</p>
+            <ul>
+                <li><strong><a href="https://lucide.dev/" target="_blank">Lucide Icons</a></strong>: For all UI iconography.</li>
+                <li><strong><a href="https://threejs.org/" target="_blank">Three.js</a></strong> (r128): For the 3D Studio functionality.</li>
+                <li><strong>OrbitControls & DragControls</strong>: Three.js examples for camera and object interaction.</li>
+                <li><strong><a href="https://interactjs.io/" target="_blank">Interact.js</a></strong> (v1.10.17): Handles drag-and-drop and resizing in the Canvas and Slide editors.</li>
+            </ul>
+        </section>
+
+        <!-- Interactive Logic -->
+        <section id="interactive">
+            <h2>JavaScript Logic & Code Snippets</h2>
+
+            <h3 id="code-structure">Routing Logic</h3>
+            <p>The application is a "Monolith" HTML file. Routing is handled by toggling visibility of sections based on IDs.</p>
+            <pre><code class="language-javascript">function showPage(pageId) {
+    // 1. Hide all panels
+    document.querySelectorAll('.content-panel').forEach(p => 
+        p.classList.remove('active')
+    );
+    
+    // 2. Show target panel
+    document.getElementById(pageId + '-page').classList.add('active');
+
+    // 3. Update Sidebar state
+    // ... (logic to highlight active nav item)
+}</code></pre>
+
+            <h3 id="persistence">Data Persistence</h3>
+            <p>The application makes heavy use of <code>localStorage</code> to save user data, projects, and extensions without a backend database.</p>
+            <pre><code class="language-javascript">// Saving a project
+function confirmSaveProject() {
+    const project = {
+        id: Date.now().toString(),
+        name: document.getElementById('project-name').value,
+        data: currentDataGetter(), // Dynamic getter based on active tool
+        // ...
+    };
+
+    let projects = JSON.parse(localStorage.getItem('epsilonProjects') || '[]');
+    projects.push(project);
+    localStorage.setItem('epsilonProjects', JSON.stringify(projects));
+}</code></pre>
+
+            <h3>Security Features</h3>
+            <p>The code includes a basic client-side security script to discourage inspection.</p>
+            <pre><code class="language-javascript">// Disables Right Click context menu
+document.addEventListener('contextmenu', e => {
+    if (document.getElementById('security-toggle').checked) 
+        e.preventDefault();
+});
+
+// Intercepts F12 and DevTool shortcuts
+document.addEventListener('keydown', e => {
+    // ... logic to prevent default behavior
+});</code></pre>
+        </section>
+
+        <!-- Accessibility -->
+        <section id="accessibility">
+            <h2>Accessibility Notes</h2>
+            <p>While the application uses semantic HTML in some areas, there are areas for improvement regarding WCAG compliance:</p>
+            <ul>
+                <li><strong>ARIA Labels:</strong> Interactive elements like the canvas editors and custom sliders lack <code>aria-label</code> or <code>aria-valuenow</code> attributes.</li>
+                <li><strong>Keyboard Navigation:</strong> The custom sidebar and canvas elements (Interact.js) may not be fully accessible via keyboard only.</li>
+                <li><strong>Contrast:</strong> The primary Gold color on white text may have low contrast ratios. The dark mode implementation generally offers better contrast.</li>
+                <li><strong>Focus States:</strong> Focus rings are default browser styles; custom focus states would improve usability.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- PrismJS Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script>
+        // Simple script to handle sidebar active states on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('aside nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(li => {
+                li.classList.remove('active');
+                if (li.getAttribute('href').includes(current)) {
+                    li.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
